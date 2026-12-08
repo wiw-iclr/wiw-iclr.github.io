@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WIW @ ICLR 2027 — Wearable Intelligence in the Wild</title>
+  <meta name="description" content="ICLR 2027 Workshop on Wearable Intelligence in the Wild (WIW): multimodal learning, adaptation, and evaluation for real-world wearable sensing.">
+  <meta property="og:title" content="Wearable Intelligence in the Wild (WIW) — ICLR 2027 Workshop">
+  <meta property="og:description" content="Multimodal learning, adaptation, and evaluation for real-world wearable sensing.">
+  <meta property="og:image" content="img/wiw_overview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="page-top">
+
+<!-- ======================= NAV ======================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#page-top">WIW <span>@ ICLR 2027</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" onclick="document.getElementById('nav').classList.remove('open')">
+      <li><a href="#news">News</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#cfp">Call for Papers</a></li>
+      <li><a href="#dates">Dates</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">ICLR 2027 Workshop</p>
+    <h1>Wearable Intelligence<br><span class="grad">in the Wild</span></h1>
+    <p class="tagline">Multimodal learning, adaptation, and evaluation for real-world wearable sensing</p>
+    <div class="facts">
+      <div><strong>Date:</strong> April 29 or 30, 2027 (TBA)</div>
+      <div><strong>Location:</strong> ICLR 2027 venue (room TBA)</div>
+      <div><strong>Format:</strong> Full-day, in-person</div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#cfp">Call for Papers</a>
+      <a class="btn" href="#dates">Important Dates</a>
+      <a class="btn" href="#schedule">Schedule</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= NEWS ======================= -->
+<section id="news" class="section">
+  <div class="container">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="tag">New</span> 🎉 WIW has been accepted as a workshop at <strong>ICLR 2027</strong>! The call for papers is open below.</li>
+      <li>📝 Submissions will open on OpenReview soon — <a href="#cfp">see the submission tracks</a>.</li>
+      <li>🙋 Interested in reviewing? Reviewer sign-up form coming soon.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= ABOUT ======================= -->
+<section id="about" class="section alt">
+  <div class="container">
+    <h2>About the Workshop</h2>
+    <p>Wearable devices capture human movement, physiology, and surrounding context through signals such as inertial measurements, biosignals, audio, and egocentric video. <strong>Wearable Intelligence in the Wild (WIW)</strong> asks how models can learn transferable structure from these complementary observations and remain reliable as users, behaviors, devices, environments, and available modalities change.</p>
+    <p>Large-scale pretraining and foundation models have expanded the opportunities for learning from wearable data. Yet wearable sensing is not simply another time-series domain: its observations are partial, noisy, and entangled with the human interactions and sensing conditions that generate them, so progress on curated benchmarks does not necessarily translate to reliable intelligence in everyday settings.</p>
+    <p>We take the position that wearable learning should account explicitly for the physical processes behind its data — temporal resolution, physiological relationships, sensor placement, and individual variation should inform both learning objectives and evaluation protocols. More broadly, we view wearable intelligence as an <strong>open-world learning problem</strong>: models should not only recognize known patterns, but adapt as new users, behaviors, contexts, devices, and sensing conditions emerge.</p>
+
+    <figure class="figure">
+      <img src="img/wiw_overview.jpg" alt="Overview of Wearable Intelligence in the Wild: wearable devices feed open-world learning of physiology, behavior, context and intention, facing challenges in the wild (multimodal, unseen users, safety, efficiency), organized into three key topics.">
+      <figcaption>Overview of WIW. The workshop connects foundations of wearable and embodied learning, adaptive and trustworthy learning, and interactive intelligence, evaluation, and agentic capabilities.</figcaption>
+    </figure>
+
+    <h3>Workshop Themes</h3>
+    <div class="themes">
+      <div class="theme">
+        <div class="theme-num">1</div>
+        <h4>Foundations of Wearable &amp; Embodied Learning</h4>
+        <ul>
+          <li>Which temporal, physiological, contextual, and embodied structure should representations preserve?</li>
+          <li>What information transfers across modalities (IMU, ECG/PPG, EEG, EMG, audio, video)?</li>
+          <li>How can generative models and simulation complement real-world data?</li>
+        </ul>
+      </div>
+      <div class="theme">
+        <div class="theme-num">2</div>
+        <h4>Adaptive &amp; Trustworthy Learning in the Wild</h4>
+        <ul>
+          <li>Robustness to user, device, environment, task, behavior, and modality shifts</li>
+          <li>Continual and open-world personalization; calibrated uncertainty</li>
+          <li>Privacy and the compute/latency cost of on-device adaptation</li>
+        </ul>
+      </div>
+      <div class="theme">
+        <div class="theme-num">3</div>
+        <h4>Interactive Intelligence, Evaluation &amp; Agents</h4>
+        <ul>
+          <li>Sensor-language grounding and reasoning supported by observed signals</li>
+          <li>Wearable agents that select modalities, request information, and collaborate with people</li>
+          <li>Datasets, data collection methods, and realistic benchmarks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CFP ======================= -->
+<section id="cfp" class="section">
+  <div class="container">
+    <h2>Call for Papers</h2>
+    <p>We invite submissions on machine learning for wearable and body-worn sensing in real-world settings. WIW emphasizes ongoing and novel research rather than previously published work: we particularly encourage <strong>new results, work in progress, follow-up studies, re-analyses, implementations, and emerging ideas</strong> that would benefit from discussion and feedback at ICLR. Topics include, but are not limited to:</p>
+    <ul class="topics">
+      <li>Multimodal representation learning and sensor fusion for wearables</li>
+      <li>Foundation models for physiological and behavioral signals</li>
+      <li>Physiology- and physics-informed objectives, tokenization, and inductive biases</li>
+      <li>Cross-modal transfer and missing-modality robustness</li>
+      <li>Generative models, synthetic data, and simulation for wearable sensing</li>
+      <li>Generalization across users, devices, placements, and environments</li>
+      <li>Personalization, continual, and open-world learning</li>
+      <li>Uncertainty, privacy, and efficient on-device learning</li>
+      <li>Sensor-language models and grounded reasoning over sensor streams</li>
+      <li>Wearable and egocentric agents; human–AI interaction</li>
+      <li>Datasets, data-collection methods, benchmarks, and evaluation protocols</li>
+      <li>Applications in daily life, health, accessibility, and assistive technology</li>
+    </ul>
+
+    <h3>Submission Tracks</h3>
+    <div class="tracks">
+      <div class="track">
+        <h4>Regular Papers</h4>
+        <p class="pages">up to 9 pages</p>
+        <p>Novel methods, analyses, and work in progress on wearable intelligence.</p>
+      </div>
+      <div class="track">
+        <h4>Datasets &amp; Data Collection</h4>
+        <p class="pages">up to 9 pages</p>
+        <p>New datasets, data-collection methods, benchmarks, and shared tasks.</p>
+      </div>
+      <div class="track">
+        <h4>Tiny Papers</h4>
+        <p class="pages">up to 4 pages</p>
+        <p>Preliminary, exploratory, and work-in-progress ideas — a lower-barrier track for early-career, underrepresented, and under-resourced researchers.</p>
+      </div>
+    </div>
+
+    <h3>Submission Guidelines</h3>
+    <ul class="guidelines">
+      <li><strong>Platform:</strong> Submissions are handled through <a href="#" class="tbd">OpenReview (link coming soon)</a>.</li>
+      <li><strong>Format:</strong> A single PDF using the <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2027 template</a>. Page limits exclude references and supplementary material.</li>
+      <li><strong>Review:</strong> Double-blind, with at least two reviewers per paper. Please anonymize the submission, including supplementary material and code.</li>
+      <li><strong>Visibility:</strong> All accepted papers will be made publicly available on OpenReview.</li>
+      <li><strong>AI policy:</strong> All tracks follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForAuthors" target="_blank" rel="noopener">ICLR 2027 AI Policy for Authors</a>, including its disclosure requirements. AI-generated papers are prohibited in the Tiny Paper track; AI assistance (e.g., language editing or coding) is permitted only if the work remains primarily human-authored. AI systems may not serve as authors or reviewers.</li>
+      <li><strong>Financial assistance:</strong> We will direct authors to ICLR's financial-assistance program and help them through the application.</li>
+      <li>🏆 <strong>Awards:</strong> Best Paper and Best Tiny Paper awards will be presented at the workshop.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= DATES ======================= -->
+<section id="dates" class="section alt">
+  <div class="container">
+    <h2>Important Dates</h2>
+    <p class="muted">All deadlines are 11:59 PM <a href="https://www.timeanddate.com/time/zones/aoe" target="_blank" rel="noopener">Anywhere on Earth (AoE)</a>.</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">Feb 1, 2027</div><div class="tl-label">Paper submission deadline</div></div>
+      <div class="tl-item"><div class="tl-date">Feb 2 – 25, 2027</div><div class="tl-label">Reviewing period</div></div>
+      <div class="tl-item"><div class="tl-date">Feb 26, 2027</div><div class="tl-label">Acceptance notification &amp; public release on OpenReview</div></div>
+      <div class="tl-item"><div class="tl-date">Mar 19, 2027</div><div class="tl-label">Camera-ready deadline</div></div>
+      <div class="tl-item highlight"><div class="tl-date">Apr 29 or 30, 2027</div><div class="tl-label">Workshop day at ICLR 2027</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SCHEDULE ======================= -->
+<section id="schedule" class="section">
+  <div class="container">
+    <h2>Schedule <span class="badge">Tentative</span></h2>
+    <p class="muted">Times are local. Talk titles and spotlight papers will be announced closer to the workshop.</p>
+    <table class="schedule">
+      <thead><tr><th>Time</th><th>Session</th></tr></thead>
+      <tbody>
+        <tr><td>09:00 – 09:15</td><td>Opening Remarks</td></tr>
+        <tr><td>09:15 – 10:15</td><td>Spotlight Session 1</td></tr>
+        <tr class="break"><td>10:15 – 10:30</td><td>☕ Coffee Break</td></tr>
+        <tr><td>10:30 – 12:00</td><td>Invited Talks</td></tr>
+        <tr><td>12:00 – 13:00</td><td>Poster Session</td></tr>
+        <tr class="break"><td>13:00 – 14:00</td><td>🍽️ Lunch Break</td></tr>
+        <tr><td>14:00 – 15:00</td><td>Invited Talks</td></tr>
+        <tr><td>15:00 – 16:00</td><td>Spotlight Session 2</td></tr>
+        <tr class="break"><td>16:00 – 16:15</td><td>☕ Coffee Break</td></tr>
+        <tr><td>16:15 – 17:15</td><td>Interactive Breakout Session</td></tr>
+        <tr><td>17:15 – 18:00</td><td>Panel Discussion, Awards &amp; Closing</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h4>Interactive breakout &amp; community position paper</h4>
+      <p>Participants split into small groups aligned with the three workshop themes. Each group receives a seed question from an invited speaker, argues it from at least two opposing positions, and records arguments, disagreements, and proposed experiments in a shared document. Groups report back before the panel, so speakers can respond directly. The organizers will consolidate the results into a <strong>community position paper</strong> on open problems in wearable intelligence in the wild — all contributors will be invited as co-authors, and the paper will be released as a preprint after the workshop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SPEAKERS ======================= -->
+<section id="speakers" class="section alt">
+  <div class="container">
+    <h2>Invited Speakers</h2>
+    <div class="people" id="speaker-grid"></div>
+    <p class="muted center">Speakers will also join a moderated panel on robustness, personalization, privacy, and deployment in the wild.</p>
+  </div>
+</section>
+
+<!-- ======================= ORGANIZERS ======================= -->
+<section id="organizers" class="section">
+  <div class="container">
+    <h2>Organizers</h2>
+    <div class="people" id="organizer-grid"></div>
+
+    <h3 class="center">Advisory Board</h3>
+    <div class="people" id="advisor-grid"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <p><strong>For any questions, please contact:</strong> <a href="#" class="tbd">workshop email (TBA)</a></p>
+    <p class="muted">Wearable Intelligence in the Wild (WIW) · ICLR 2027 Workshop</p>
+  </div>
+</footer>
+
+<script src="js/people.js"></script>
+</body>
+</html>

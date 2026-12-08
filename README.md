@@ -1,0 +1,23 @@
+# Wearable Intelligence in the Wild (WIW) — ICLR 2027 Workshop
+
+Static website for the WIW workshop. No build step: GitHub Pages serves `index.html` directly.
+
+## Editing
+- **Text, dates, schedule, CFP:** `index.html`
+- **Speakers / organizers / advisory board:** `js/people.js`
+- **Styles / colours:** `css/style.css`
+
+## Photos
+Drop square headshots into `img/people/` using the filename in each person's `photo`
+field in `js/people.js` (e.g. `img/people/zikang-leng.jpg`). Until a file exists, an
+initials avatar is shown.
+
+## Placeholders to fill in
+Search `index.html` for `class="tbd"` and `TBA`: OpenReview link, contact email,
+workshop date/room, reviewer sign-up form. Speaker homepage links are empty in `js/people.js`.
+
+## Preview locally
+```
+python -m http.server 8000
+```
+then open http://localhost:8000
