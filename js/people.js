@@ -6,10 +6,10 @@
 
 const SPEAKERS = [
   { name: "Sharanya Arcot Desai", affil: "Samsung Research America", photo: "sharanya-desai.jpg", url: "" },
-  { name: "Mayank Goel", affil: "Carnegie Mellon University", photo: "mayank-goel.jpg", url: "" },
-  { name: "Lorena Qendro", affil: "Nokia Bell Labs", photo: "lorena-qendro.jpg", url: "" },
-  { name: "Lili Qiu", affil: "The University of Texas at Austin", photo: "lili-qiu.jpg", url: "" },
-  { name: "Dimitris Spathis", affil: "Google Health Research & University of Cambridge", photo: "dimitris-spathis.jpg", url: "" },
+  { name: "Mayank Goel", affil: "Carnegie Mellon University", photo: "mayank-goel.jpg", url: "https://smashlab.io/" },
+  { name: "Lorena Qendro", affil: "Nokia Bell Labs", photo: "lorena-qendro.jpg", url: "https://lorenaqendro.github.io/" },
+  { name: "Lili Qiu", affil: "The University of Texas at Austin", photo: "lili-qiu.jpg", url: "https://www.cs.utexas.edu/~lili/" },
+  { name: "Dimitris Spathis", affil: "Google Health Research & University of Cambridge", photo: "dimitris-spathis.jpg", url: "https://dispathis.com/" },
 ];
 
 const ORGANIZERS = [
