@@ -6,6 +6,7 @@ Static website for the WIW workshop. No build step: GitHub Pages serves `index.h
 - **Text, dates, schedule, CFP:** `index.html`
 - **Speakers / organizers / advisory board:** `js/people.js`
 - **Styles / colours:** `css/style.css`
+- **Hero sensor-trace animation:** `js/trace.js`
 
 ## Photos
 Drop square headshots into `img/people/` using the filename in each person's `photo`

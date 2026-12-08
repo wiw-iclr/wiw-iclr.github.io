@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // People shown on the site. To add a photo, drop a square image into
 // img/people/ named after the `photo` field (e.g. img/people/zikang-leng.jpg).
-// Until the file exists, a coloured initials avatar is shown instead.
+// Until the file exists, an initials avatar is shown instead.
 // ---------------------------------------------------------------------------
 
 const SPEAKERS = [
@@ -31,12 +31,6 @@ function initials(name) {
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
 
-function hue(name) {
-  let h = 0;
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return 230 + (h % 90); // lavender → pink range, matching the site palette
-}
-
 function personCard(p) {
   const card = document.createElement(p.url ? "a" : "div");
   card.className = "person";
@@ -44,12 +38,12 @@ function personCard(p) {
 
   const avatar = document.createElement("div");
   avatar.className = "avatar";
-  avatar.style.setProperty("--h", hue(p.name));
+  avatar.setAttribute("aria-hidden", "true");
   avatar.textContent = initials(p.name);
 
   const img = new Image();
-  img.alt = p.name;
-  img.onload = () => { avatar.textContent = ""; avatar.appendChild(img); avatar.classList.add("has-photo"); };
+  img.alt = "";
+  img.onload = () => { avatar.textContent = ""; avatar.appendChild(img); };
   img.src = "img/people/" + p.photo;
 
   const name = document.createElement("div");
