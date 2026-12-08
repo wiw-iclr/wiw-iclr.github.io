@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------------------
 
 const SPEAKERS = [
-  { name: "Sharanya Arcot Desai", affil: "Samsung Research America", photo: "sharanya-desai.jpg", url: "" },
+  { name: "Sharanya Arcot Desai", affil: "Samsung Research America", photo: "sharanya-desai.jpg", url: "https://scholar.google.com/citations?user=G3pc6wUAAAAJ&hl=en" },
   { name: "Mayank Goel", affil: "Carnegie Mellon University", photo: "mayank-goel.jpg", url: "https://smashlab.io/" },
   { name: "Lorena Qendro", affil: "Nokia Bell Labs", photo: "lorena-qendro.jpg", url: "https://lorenaqendro.github.io/" },
   { name: "Lili Qiu", affil: "The University of Texas at Austin", photo: "lili-qiu.jpg", url: "https://www.cs.utexas.edu/~lili/" },
