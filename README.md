@@ -14,7 +14,7 @@ field in `js/people.js` (e.g. `img/people/zikang-leng.jpg`). Until a file exists
 initials avatar is shown.
 
 ## Placeholders to fill in
-Search `index.html` for `class="tbd"` and `TBA`: OpenReview link, contact email,
+Search `index.html` for `class="tbd"` and `TBA`: OpenReview link,
 workshop date/room, reviewer sign-up form. Speaker homepage links are empty in `js/people.js`.
 
 ## Preview locally
