@@ -15,7 +15,7 @@ initials avatar is shown.
 
 ## Placeholders to fill in
 Search `index.html` for `class="tbd"` and `TBA`: OpenReview link,
-workshop date/room, reviewer sign-up form. Speaker homepage links are empty in `js/people.js`.
+workshop date/room, reviewer sign-up form.
 
 ## Preview locally
 ```
