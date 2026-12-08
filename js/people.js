@@ -14,7 +14,7 @@ const SPEAKERS = [
 
 const ORGANIZERS = [
   { name: "Zikang Leng", affil: "Georgia Institute of Technology", photo: "zikang-leng.jpg", url: "https://zikangleng.github.io/" },
-  { name: "Yingtian Shi", affil: "Georgia Institute of Technology", photo: "yingtian-shi.jpg", url: "https://scholar.google.com/citations?user=8R-dDuMAAAAJ&hl=en" },
+  { name: "Yingtian Shi", affil: "Georgia Institute of Technology", photo: "yingtian-shi.jpg", url: "https://shiyt0313.github.io/" },
   { name: "Marius Bock", affil: "University of Bonn / Lamarr Institute", photo: "marius-bock.jpg", url: "https://mariusbock.github.io/" },
   { name: "Vitor Fortes Rey", affil: "German Research Center for Artificial Intelligence (DFKI)", photo: "vitor-fortes-rey.jpg", url: "https://scholar.google.com/citations?user=rjJwgO0AAAAJ&hl=en" },
   { name: "Hyungjun Yoon", affil: "KAIST", photo: "hyungjun-yoon.jpg", url: "https://hjyoon.com/" },
