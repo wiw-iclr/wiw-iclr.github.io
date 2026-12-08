@@ -51,8 +51,9 @@
   });
 
   const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-  Object.entries({ x1: MID, x2: MID, y1: 0, y2: 240, stroke: "#16202C", "stroke-width": 1,
+  Object.entries({ x1: MID, x2: MID, y1: 0, y2: 240, stroke: "currentColor", "stroke-width": 1,
     "stroke-dasharray": "3 4", "vector-effect": "non-scaling-stroke", opacity: 0.55 })
     .forEach(([k, v]) => line.setAttribute(k, v));
+  line.style.color = "var(--ink)";
   svg.appendChild(line);
 })();
