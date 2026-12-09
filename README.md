@@ -7,6 +7,7 @@ Static website for the WIW workshop. No build step: GitHub Pages serves `index.h
 - **Speakers / organizers / advisory board:** `js/people.js`
 - **Styles / colours:** `css/style.css`
 - **Hero sensor-trace animation:** `js/trace.js`
+- **Sponsors page:** `sponsors.html`; the tiers image is `img/sponsorship_tiers.png` (its text is repeated in the image `alt` for screen readers, so update both)
 - **Day/night mode:** night colours are the `[data-theme="dark"]` block at the top of `css/style.css` (kept in sync with the `prefers-color-scheme` block below it); the toggle is `js/theme.js`
 - **After editing CSS or JS:** bump the `?v=` number on its link in `index.html` so browsers fetch the new file instead of a saved copy
 
