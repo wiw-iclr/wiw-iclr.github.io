@@ -1,5 +1,5 @@
 :root {
-  --hero-photo: 0.24;
+  --hero-photo: 0.26;
   --paper: #F7F8F6;
   --paper-2: #EEF1EE;
   --ink: #16202C;
@@ -141,11 +141,11 @@ p { margin: 0 0 1em; }
 .hero .actions .btn { width: 15rem; text-align: center; white-space: nowrap; }
 
 .hero { position: relative; overflow: hidden; }
-/* San Francisco in the fog (ICLR 2027's host city), faint behind the title.
-   Photo: Brocken Inaglory, public domain, via Wikimedia Commons. */
+/* The Golden Gate Bridge in fog (ICLR 2027's host city), faint behind the title.
+   Photo: Brocken Inaglory, CC BY-SA 3.0, via Wikimedia Commons (credited in the footer). */
 .hero::before {
   content: ""; position: absolute; inset: 0 0 32% 0; z-index: 0; pointer-events: none;
-  background: url("../img/hero-sf.jpg") center bottom / cover no-repeat;
+  background: url("../img/hero-sf.jpg?v=3") center top / cover no-repeat;   /* top: keep the tower tops */
   opacity: var(--hero-photo);
   filter: grayscale(0.15);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
@@ -354,6 +354,7 @@ footer p { margin: 0.25rem 0; }
   body { font-size: 1.05rem; }
   section { padding: 3.5rem 0; }
   .hero { padding-top: 1.75rem; }
+  .hero::before { background-position: 0 top; }  /* the whole south tower, cables sweeping right */
   .facts { grid-template-columns: 1fr; gap: 0.9rem; }
   .title-trace .ch-label { display: none; }
   .topic-grid { grid-template-columns: 1fr; }

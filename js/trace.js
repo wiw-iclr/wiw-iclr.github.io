@@ -27,6 +27,9 @@
   const NS = "http://www.w3.org/2000/svg";
   const STEP = 1.5, SPEED = 38;
   // Timeline (seconds)
+  // On very wide screens the side signals stop inside a central band this
+  // wide (px) instead of running to the screen edges.
+  const MAX_BAND = 1360;
   const ROW_GAP = 0.55, IN_DUR = 0.5, CHAR_GAP = 0.07, WRITE = 0.75, OUT_DUR = 1.6;
 
   const g = (x, m, s) => Math.exp(-((x - m) * (x - m)) / (2 * s * s));
@@ -104,9 +107,10 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.replaceChildren();
     svg.classList.toggle("animate", animate);
+    const x0 = Math.max(0, (W - MAX_BAND) / 2), x1 = W - x0;   // signal band
 
-    // Signals fade in at the left edge and out at the right edge.
-    const grad = el("linearGradient", { id: "tt-fade", gradientUnits: "userSpaceOnUse", x1: 0, x2: W, y1: 0, y2: 0 });
+    // Signals fade in at the left end of the band and out at the right end.
+    const grad = el("linearGradient", { id: "tt-fade", gradientUnits: "userSpaceOnUse", x1: x0, x2: x1, y1: 0, y2: 0 });
     grad.append(
       el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0 }),
       el("stop", { offset: 0.04, "stop-color": "#fff" }),
@@ -156,9 +160,9 @@
       const first = row.chars[0];
       const inY = row.end.y;                       // mid x-height of this line
       // Channel names sit over the lab side, where the signal is clean.
-      const label = el("text", { x: 24, y: row.end.y - c.amp * fs * 1.1 - 8, class: "ch-label", fill: c.color });
+      const label = el("text", { x: x0 + 24, y: row.end.y - c.amp * fs * 1.1 - 8, class: "ch-label", fill: c.color });
       label.textContent = c.label;
-      if (first.x > 170) labG.appendChild(label);
+      if (first.x - x0 > 170) labG.appendChild(label);
 
       return { c, i, pIn, pOut, inX1: first.x - fs * 0.015, inY, out: row.end,
         inStart: start, outStart: fillAt - 0.2 };
@@ -166,15 +170,15 @@
 
     // "In the lab" heads the left side, "In the wild" the right.
     const top = rows[0].end.y - fs * 0.95;
-    if (segs.every(s => s.inX1 > 170) && rows.every(r => W - r.end.x > 170)) {
-      const t1 = el("text", { x: 24, y: top, class: "lab-label" });
+    if (segs.every(s => s.inX1 - x0 > 170) && rows.every(r => x1 - r.end.x > 170)) {
+      const t1 = el("text", { x: x0 + 24, y: top, class: "lab-label" });
       t1.textContent = "In the lab";
-      const t2 = el("text", { x: W - 24, y: top, class: "lab-label", "text-anchor": "end" });
+      const t2 = el("text", { x: x1 - 24, y: top, class: "lab-label", "text-anchor": "end" });
       t2.textContent = "In the wild";
       labG.append(t1, t2);
     }
 
-    geo = { W, fs, segs, done: Math.max(...segs.map(s => s.outStart)) + OUT_DUR };
+    geo = { W, x0, x1, fs, segs, done: Math.max(...segs.map(s => s.outStart)) + OUT_DUR };
     h1.classList.add("is-traced");
     return true;
   }
@@ -182,7 +186,7 @@
   // ---- one frame -------------------------------------------------------------
   function render(t) {
     if (!geo) return;
-    const { W, fs, segs } = geo;
+    const { x0, x1, fs, segs } = geo;
     const shift = t * SPEED;
     svg.classList.toggle("shown", t >= geo.done - 0.6);
 
@@ -190,11 +194,11 @@
       const { c, i } = s;
       const amp = c.amp * fs;
 
-      // Incoming: clean signal from the left edge to the first letter.
+      // Incoming: clean signal from the left end of the band to the first letter.
       const rin = ease(clamp01((t - s.inStart) / IN_DUR));
       let d = "";
-      const xIn = s.inX1 * rin;
-      for (let x = 0; x <= xIn; x += STEP) {
+      const xIn = x0 + (s.inX1 - x0) * rin;
+      for (let x = x0; x <= xIn; x += STEP) {
         const near = clamp01((s.inX1 - x) / (fs * 0.22));   // flattens into the first letter
         const y = s.inY - c.f(x - shift, 0, 0) * amp * 0.8 * near;
         d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
@@ -202,12 +206,12 @@
       if (rin > 0) d += "L" + xIn.toFixed(1) + " " + s.inY.toFixed(1);
       s.pIn.setAttribute("d", d);
 
-      // Outgoing: from the end of the line to the right edge, turning noisy.
+      // Outgoing: from the end of the line to the right end of the band, turning noisy.
       const a = s.out;
       d = "";
-      if (W - a.x >= 60) {
+      if (x1 - a.x >= 60) {
         const rout = ease(clamp01((t - s.outStart) / OUT_DUR));
-        const xEnd = a.x + (W - a.x) * rout;
+        const xEnd = a.x + (x1 - a.x) * rout;
         for (let x = a.x; x <= xEnd; x += STEP) {
           const tt = x - a.x, ts = tt - shift;
           const w = clamp01((tt - fs * 0.05) / (fs * 0.4));
