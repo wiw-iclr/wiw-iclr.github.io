@@ -7,18 +7,23 @@ Static website for the WIW workshop. No build step: GitHub Pages serves `index.h
 - **Speakers / organizers / advisory board:** `js/people.js`
 - **Styles / colours:** `css/style.css`
 - **Hero sensor-trace animation:** `js/trace.js`
+- **Favicon:** `img/favicon.svg`
+- **Hero background photo:** `img/hero-sf.jpg` (Brocken Inaglory, Wikimedia Commons; credited in the footer)
+- **Nav highlighting, passed dates, current-stage tag, wave dividers between sections and the scroll fade-in:** `js/site.js` (dates use each item's `data-until`). The small trace above each section title is pure CSS (`--mark-w` in `css/style.css`)
 - **Sponsors page:** `sponsors.html` (tiers table; prices in the header row, one row per benefit)
 - **Day/night mode:** night colours are the `[data-theme="dark"]` block at the top of `css/style.css` (kept in sync with the `prefers-color-scheme` block below it); the toggle is `js/theme.js`
-- **After editing CSS or JS:** bump the `?v=` number on its link in `index.html` so browsers fetch the new file instead of a saved copy
+- **After editing CSS or JS:** bump the `?v=` number on its link in `index.html` (and in `sponsors.html`, which loads the same CSS, `theme.js` and `site.js`) so browsers fetch the new file instead of a saved copy
 
 ## Photos
 Drop square headshots into `img/people/` using the filename in each person's `photo`
 field in `js/people.js` (e.g. `img/people/zikang-leng.jpg`). Until a file exists, an
-initials avatar is shown.
+initials avatar is shown. Optional fields: `face: [x, y, width]` (the face's centre and width as
+fractions of the photo) centres and sizes the face in the circle, and `zoom` overrides the
+automatic zoom (1 = whole photo).
 
 ## Placeholders to fill in
-Search `index.html` for `class="tbd"` and `TBA`: OpenReview link,
-workshop date/room, reviewer sign-up form.
+Still to fill in on `index.html`: the OpenReview link (`class="tbd"`), the ICLR 2027
+template link (currently iclr.cc), the workshop date and room, and the reviewer sign-up form.
 
 ## Preview locally
 ```
