@@ -10,7 +10,7 @@
 // ---------------------------------------------------------------------------
 
 const SPEAKERS = [
-  { name: "Sharanya Arcot Desai", affil: "Samsung Research America", photo: "sharanya-desai.jpg", face: [0.544, 0.519, 0.436], url: "https://scholar.google.com/citations?user=G3pc6wUAAAAJ&hl=en" },
+  { name: "Sharanya Arcot Desai", affil: "Samsung Research America", photo: "sharanya-desai.jpg", face: [0.52, 0.45, 0.42], url: "https://scholar.google.com/citations?user=G3pc6wUAAAAJ&hl=en" },
   { name: "Mayank Goel", affil: "Carnegie Mellon University", photo: "mayank-goel.jpg", face: [0.648, 0.558, 0.376], zoom: 1.2, url: "http://www.mayankgoel.com/" },
   { name: "Lorena Qendro", affil: "Nokia Bell Labs", photo: "lorena-qendro.jpg", face: [0.499, 0.47, 0.419], url: "https://lorenaqendro.github.io/" },
   { name: "Lili Qiu", affil: "The University of Texas at Austin", photo: "lili-qiu.jpg", face: [0.514, 0.438, 0.418], url: "https://www.cs.utexas.edu/~lili/" },
