@@ -24,7 +24,8 @@ automatic zoom (1 = whole photo), and `shift: [x, y]` nudges the photo inside th
 
 ## Placeholders to fill in
 Still to fill in on `index.html`: the OpenReview link (`class="tbd"`), the ICLR 2027
-template link (currently iclr.cc), the workshop date and room, and the reviewer sign-up form.
+template link (currently iclr.cc), and the workshop date and room. The reviewer sign-up form is a
+Google Form owned by wiw.iclr2027@gmail.com, linked in the "Call for reviewers" section.
 
 ## Preview locally
 ```
